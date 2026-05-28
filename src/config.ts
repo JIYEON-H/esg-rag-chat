@@ -7,11 +7,11 @@ if (!process.env.OPENAI_API_KEY) {
 
 export const config = {
   openaiApiKey: process.env.OPENAI_API_KEY,
-  embeddingModel: 'text-embedding-3-small',
-  chatModel: 'gpt-4o',
-  chunkSize: 500,        // Maximum number of characters per chunk
-  chunkOverlap: 50,      // Number of characters that overlap between chunks
-  topK: 5,               // Number of chunks to retrieve during search
+  embeddingModel: 'text-embedding-3-small',  // OpenAI embedding model
+  chatModel: 'gpt-4o',                        // OpenAI chat model for answer generation
+  chunkSize: 500,        // Max characters per chunk
+  chunkOverlap: 50,      // Characters shared between adjacent chunks
+  topK: 5,               // Number of most relevant chunks to retrieve per query
   vectorStorePath: './vector-store',
   pdfDir: './pdfs',
 };

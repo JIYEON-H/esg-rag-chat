@@ -4,7 +4,8 @@ import { config } from './config';
 const openai = new OpenAI({ apiKey: config.openaiApiKey });
 
 /**
- * Text array to vector (number array) conversion
+ * Converts an array of text strings into embedding vectors using OpenAI API.
+ * Used during ingestion to store chunks as vectors in the local index.
  */
 export async function embedTexts(texts: string[]): Promise<number[][]> {
   const response = await openai.embeddings.create({
@@ -16,7 +17,8 @@ export async function embedTexts(texts: string[]): Promise<number[][]> {
 }
 
 /**
- * Single text to vector (number array) conversion (for question search)
+ * Converts a single query string into an embedding vector.
+ * Used at query time to find similar chunks in the vector store.
  */
 export async function embedQuery(query: string): Promise<number[]> {
   const [vector] = await embedTexts([query]);

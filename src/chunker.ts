@@ -3,19 +3,20 @@ import { config } from './config';
 export interface Chunk {
   text: string;
   metadata: {
-    source: string;   // PDF File name
+    source: string;   // PDF filename
     chunkIndex: number;
   };
 }
 
 /**
- * Split long text into chunks with overlap
+ * Splits a long text into overlapping chunks for better context retrieval.
+ * Overlap ensures that sentences at chunk boundaries are not lost.
  */
 export function splitIntoChunks(text: string, source: string): Chunk[] {
   const { chunkSize, chunkOverlap } = config;
   const chunks: Chunk[] = [];
 
-  // Split by empty lines and recombine
+  // Split by blank lines to preserve paragraph boundaries
   const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0);
 
   let currentChunk = '';
@@ -23,8 +24,8 @@ export function splitIntoChunks(text: string, source: string): Chunk[] {
 
   for (const paragraph of paragraphs) {
     if ((currentChunk + paragraph).length > chunkSize && currentChunk.length > 0) {
+      // Save current chunk and start a new one with overlap from the previous chunk
       chunks.push({ text: currentChunk.trim(), metadata: { source, chunkIndex } });
-      // overlap: previous chunk's end is included in the next chunk's start
       currentChunk = currentChunk.slice(-chunkOverlap) + paragraph;
       chunkIndex++;
     } else {
@@ -32,6 +33,7 @@ export function splitIntoChunks(text: string, source: string): Chunk[] {
     }
   }
 
+  // Save the last remaining chunk
   if (currentChunk.trim().length > 0) {
     chunks.push({ text: currentChunk.trim(), metadata: { source, chunkIndex } });
   }
