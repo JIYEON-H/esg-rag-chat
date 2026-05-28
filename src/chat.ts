@@ -59,7 +59,7 @@ Always be concise and cite relevant details from the context.`,
  */
 async function main() {
     console.log('🌱 ESG Report Chat');
-    console.log('Ask anything about the Tesla ESG report. Type "exit" to quit.\n');
+    console.log('Ask anything about the Microsoft ESG report. Type "exit" to quit.\n');
 
     const rl = readline.createInterface({
         input: process.stdin,
